@@ -3,26 +3,29 @@ node_modules/
 /web/node_modules/
 /web/dist/
 
-# Environments & Python
-venv/
-.venv/
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-env/
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.coverage
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-.hypothesis/
-server_django/.env
-server_django/storage/
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+*.secura
+*.key
+*.jks
+*.keystore
+*.p12
+keystore.properties
+local.properties
+
+# Android & Gradle
+/android/.gradle/
+/android/.kotlin/
+/android/build/
+/android/*/build/
+/android/.cxx/
+/android/captures/
+*.apk
+*.aab
+*.ap_
+*.dex
 
 # Development Traces
 .planning/
@@ -48,27 +51,8 @@ yarn-error.log*
 # IDEs & System
 .idea/
 .vscode/
+*.iml
 *.swp
 *.swo
 .DS_Store
 Thumbs.db
-*.iml
-
-# Secura Specific
-*.secura
-*.key
-/server_node/
-/assets/old/
-
-# Mobile (React Native)
-.expo/
-web-build/
-expo-env.d.ts
-/ios
-/android
-.kotlin/
-*.jks
-*.p8
-*.p12
-*.mobileprovision
-.metro-health-check*

@@ -1,43 +1,42 @@
-# Secura Design Guidelines (Web & System) 🎨
+# Secura Design Guidelines (Web, Website & Android Material 3) 🎨
 
-These guidelines define the visual and interaction system for the Secura ecosystem, focusing on trust, clarity, and professional-grade security feedback.
+Secura v3 unifies a stealth **Unitto-inspired Utility Surface (`UnitCalc`)** with a high-trust **Zero-Knowledge Vault** under one cohesive design language.
 
-## 💎 Design Philosophy: "Trust Through Transparency"
-Secura's UI must feel robust but accessible. We use high-contrast typography, technical terminal-style logs, and clear visual state indicators (Vault, Progress Bars, Strength Indicators) to build user trust.
+---
 
-## 🎨 Color System (Security Focused)
-- **Primary (Indigo):** `#575992` — Represents stability and depth.
-- **Success (Emerald):** `#10B981` — Used for "Decryption Successful" and "Strong Password" states.
-- **Warning (Amber):** `#F59E0B` — Used for "Medium Strength" passwords.
-- **Danger (Rose):** `#EF4444` — Used for "Authentication Failed" or "Weak Password" states.
-- **Background:** Soft light grey (`#F4F6FA`) or deep dark grey (`#0E1117`) for Dark Mode.
+## 💎 Core Philosophy: "Stealth Outside, Transparency Inside"
+- **First-Launch Onboarding (`OnboardingScreen` / `OnboardingWizard`):** Clean 4-page Light/Dark tour (`Welcome to Secura — The Locker Concept` -> `Important Warning: Local Storage Only` -> `Configure Primary/Decoy/Panic PINs` -> `Live Calculator Trigger Sandbox`), replayable anytime from Settings.
+- **Surface Camouflage (`/app` & `UnitCalc`):** Uses tactile Unitto-inspired Material 3 geometry (curved display surface, handle pill, borderless scientific row, circular keypad, discreet History top-right biometric button). Once a PIN is configured, `=` gently shows a 1s-delayed subtle fill sweep during slow unlock or a subtle soft-red tint on a wrong PIN attempt.
+- **Unlocked Vault (`Home / Vault / Settings` + Direct `+` FAB):** Minimal `"Secura"` brand header, `"Secure Your Life"` hero card, `"RECENT IMPORTS"` + `"X.X MB USED"` badge, 3-tab expanding floating bottom pill navbar (only active tab displays its text label) beside a circular `+` file import button, Folders, Password Manager, Crypto Lab, Scrambled `Verify Current PIN` 2FA keypad, and grouped Appearance/Security/Manage Settings.
 
-## 🧩 Core Components
+---
 
-### 1. The Security Vault (Modal)
-The central interaction point for all security operations.
-- **Overlay:** Glassmorphism (`backdrop-filter: blur(8px)`) to isolate the task.
-- **Password Indicator:** Real-time entropy feedback via a 4-tier color-coded bar.
-- **Technical Subtext:** Explicitly states "Zero-Knowledge" to reassure users.
+## 🎨 Color & Typography Tokens
 
-### 2. The Security Console (Terminal)
-Provides technical validation of background operations.
-- **Aesthetic:** Dark background (`#111827`), mono font (`Space Mono`).
-- **Interaction:** Newest logs appear at the top with a fading opacity for historical logs.
-- **Rationale:** Proves the system is working without being intrusive.
+- **Themes & Swatches:** Full **Light**, **Dark**, and **System Auto** modes with 6 selectable accent palettes (`#575992` Indigo, `#00995D` Emerald, `#D81B48` Crimson, `#7C3AED` Violet, `#D97706` Amber, `#0D9488` Teal).
+- **Fonts:** Bundled `RammettoOne-Regular` (brand wordmark `"Secura"`), `GoogleSansRounded-Bold` (clean rounded UI), System default, plus user-imported custom `.ttf`/`.otf` fonts.
 
-### 3. System Capabilities Map (Roadmap)
-A strategic UI element in Settings that creates an ecosystem vision.
-- **Local Pill:** Green/Emerald indicating active and stable local features.
-- **Mobile Pill:** Faded grey indicating "Coming Soon" or "Pro" features.
-- **Objective:** Converts users by demonstrating the value of the mobile app.
+| Role | Light Value | Dark Value | Usage |
+| :--- | :--- | :--- | :--- |
+| **Primary (Indigo)** | `#575992` | `#7C7FC2` | Brand accent, `=` button, primary CTAs, active tabs |
+| **Tonal Container** | `#E8E9F6` | `#252747` | Calculator operator tiles, active navigation pills |
+| **Background** | `#F4F6FA` | `#0E1117` | App canvas & page background |
+| **Surface / Card** | `#FFFFFF` | `#161B23` | Elevated cards, keypad base, navigation rail |
+| **Surface Alt** | `#EEF1F7` | `#1D232E` | Expression display, input fields, converter tiles |
+| **Success (Emerald)** | `#10B981` | `#10B981` | Valid AEAD auth, Fortress passwords, normal BMI |
+| **Warning (Amber)** | `#F59E0B` | `#F59E0B` | Fair entropy, clipboard scrub countdown |
+| **Danger (Rose)** | `#EF4444` | `#EF4444` | `AC` key, Weak passwords, Panic Lock, Intruder alerts |
+| **Terminal BG** | `#111827` | `#111827` | Security Console & `.secura` v2 spec blocks |
 
-## 📏 Spacing & Typography
-- **Grid:** Standard 8dp baseline grid.
-- **Typography:** Inter (Sans-serif) for general UI; Space Mono for technical data.
-- **Scale:** Hero (32px), Headline (20px), Body (14px), Label (11px Caps).
+---
 
-## 🎭 Animations
-- **Panel Slide:** Used for tab transitions to feel "app-like."
-- **Vault Pulse:** A subtle glow when the Security Vault is active.
-- **Toast Slide:** Toasts slide down from the top to ensure high visibility without blocking content.
+## 🔠 Typography
+- **UI & Keypad:** `Inter` (weights `400–800`, crisp tabular legibility on numbers and operators).
+- **Cryptographic Telemetry & Code:** `Space Mono` (hashes, `.secura` byte specs, console logs, encrypted note editor).
+
+---
+
+## 🧩 Layout & Iconography
+- **Adaptive Navigation:** Persistent left rail on wide desktop displays; Material `ModalNavigationDrawer` on Android & compact mobile viewports.
+- **Custom Stealth Iconography:** Rounded Indigo squircle enclosing 4 Unitto-inspired operator tiles (`+`, `−`, `×`) with an Emerald `#10B981` `=` tile — completely original to Secura/UnitCalc without reusing Unitto's proprietary logo.
+- **Motion & Accessibility:** Honors `prefers-reduced-motion`, includes keyboard shortcuts (`0-9`, operators, `Enter`/`=`, `Esc` Panic Lock), and enforces high contrast in both Light and Dark themes.

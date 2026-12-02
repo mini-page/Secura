@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">UnitCalc</string>
+    <string name="alias_unitcalc">UnitCalc</string>
+    <string name="alias_calclite">CalcLite</string>
+    <string name="alias_unittools">UnitTools</string>
+    <string name="alias_secura">Secura</string>
+</resources>

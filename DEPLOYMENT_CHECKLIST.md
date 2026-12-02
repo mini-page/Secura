@@ -1,47 +1,36 @@
-# Secura Deployment Checklist (Vercel + Railway)
+# Secura Deployment & Release Checklist 🚀
 
-## 1) Railway (Backend)
+Because Secura v3 is **100% client-side and offline-first**, there is no backend database, Redis, or server hosting required.
 
-1. Create Railway project and connect GitHub repo.
-2. Set **Root Directory** to `server_django`.
-3. Add MySQL plugin or external MySQL.
-4. Add environment variables:
-   - `DJANGO_SECRET_KEY`
-   - `DEBUG=0`
-   - `ALLOWED_HOSTS=<your-railway-domain>`
-   - `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`
-   - `AES_KEY_BASE64` (keep stable)
-   - `STORAGE_DIR=/data/storage`
-5. Add a persistent volume mounted at `/data`.
-6. Run migrations:
-   - `python manage.py migrate`
-7. Seed demo accounts (optional):
-   - `python scripts/seed.py`
-8. Confirm API endpoints:
-   - `/auth/login`, `/files`, `/analytics/summary`
+---
 
-## 2) Vercel (Frontend)
+## 1. Web Ecosystem & Calculator PWA (Vercel / Cloudflare Pages / Netlify)
 
-1. Create Vercel project and connect GitHub repo.
-2. Set **Root Directory** to `web`.
-3. Framework preset: **Vite**.
-4. Build command: `npm run build`
-5. Output directory: `dist`
-6. Update `web/vercel.json`:
-   - Replace `https://YOUR-RAILWAY-APP.up.railway.app` with your Railway URL.
-7. Deploy.
+1. Connect the repository and set **Root Directory** to `web`.
+2. Build settings:
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+3. Verify `web/vercel.json` contains the SPA rewrite rule (`/(.*) -> /index.html`) so `/app`, `/security`, `/docs`, and `/downloads` resolve directly on refresh.
+4. Post-deploy verification:
+   - Run `npm test` (verifies `.secura` v2 crypto, PIN verification, and calculator math).
+   - Open `/` and confirm zero 404 assets or console errors.
+   - Open `/app`, test offline Service Worker reload, test `Setup Lock -> Real PIN -> Vault`, and test `.secura` export/decrypt.
 
-## 3) Post‑Deploy Checks
+---
 
-- Login works
-- Upload encrypts and stores
-- Download works
-- Activity logs update
-- Admin logs visible
-- Analytics panel shows real data
+## 2. Native Android Release (`android/`)
 
-## 4) Common Issues
-
-- **CORS**: Use Vercel rewrite `/api/*` → Railway.
-- **Files lost on deploy**: Add Railway volume and use `STORAGE_DIR=/data/storage`.
-- **Build errors on Windows**: Run `npm run build` as admin or allow `esbuild` in antivirus.
+1. Verify JDK 17 (`JAVA_HOME`) and Android SDK (API 36) are configured.
+2. Run full unit tests and build ABI-split APKs:
+   ```bash
+   cd android
+   gradle testDebugUnitTest assembleDebug assembleRelease
+   ```
+   Outputs per-ABI APKs (`armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64`) plus `universal`. For release signing, configure `android/keystore.properties` or `SECURA_KEYSTORE_*` environment variables (do **not** commit `.jks`, `.keystore`, or `keystore.properties`).
+3. Verify on physical device via ADB:
+   ```bash
+   adb install -r android/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
+   ```
+   - Confirm launcher displays **UnitCalc** (zero internet permission in App Info).
+   - Confirm `FLAG_SECURE` blocks screenshots inside the Vault while allowing screenshots on the Calculator screen.
+   - Verify `.secura` v2 export/import interoperability between Android and Web `/app`.

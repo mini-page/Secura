@@ -1,21 +1,22 @@
 {
-  "name": "Secura Web Vault",
-  "short_name": "Secura",
-  "start_url": "/",
+  "name": "UnitCalc — Scientific Calculator & Converter",
+  "short_name": "UnitCalc",
+  "start_url": "/app",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#F4F6FA",
   "theme_color": "#575992",
-  "description": "Zero-Knowledge local AES-256 encryption sandbox for files and notes.",
-  "categories": ["security", "productivity", "utilities"],
+  "description": "Fast precision scientific calculator, unit & currency converter, date calculator, time zones, and BMI utility.",
+  "categories": ["utilities", "productivity", "education"],
   "icons": [
     {
-      "src": "/brand_logo.png",
+      "src": "/icons/calc-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/brand_logo.png",
+      "src": "/icons/calc-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -23,14 +24,19 @@
   ],
   "shortcuts": [
     {
-      "name": "New Secure Note",
-      "url": "/?tab=vault&view=notes",
-      "icons": [{ "src": "/brand_logo.png", "sizes": "192x192" }]
+      "name": "Calculator",
+      "url": "/app?tool=calculator",
+      "icons": [{ "src": "/icons/calc-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Encrypt Files",
-      "url": "/?tab=vault&view=files",
-      "icons": [{ "src": "/brand_logo.png", "sizes": "192x192" }]
+      "name": "Unit Converter",
+      "url": "/app?tool=converter",
+      "icons": [{ "src": "/icons/calc-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Date Calculator",
+      "url": "/app?tool=date",
+      "icons": [{ "src": "/icons/calc-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

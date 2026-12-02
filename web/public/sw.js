@@ -1,35 +1,63 @@
+const CACHE_NAME = "unitcalc-secura-v3";
+const APP_SHELL = [
+  "/",
+  "/app",
+  "/security",
+  "/docs",
+  "/downloads",
+  "/manifest.webmanifest",
+  "/icons/calc-192.png",
+  "/icons/calc-512.png",
+  "/icons/secura-192.png",
+  "/icons/secura-512.png"
+];
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open("secura-static-v2").then((cache) => cache.addAll(["/", "/manifest.webmanifest"]))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== "secura-static-v2").map((key) => caches.delete(key)))
-    )
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
-
-  // Never intercept API calls so the app always gets live data
   const url = new URL(request.url);
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/auth/") || url.pathname.startsWith("/files/")) return;
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then((cached) => cached || caches.match("/index.html") || caches.match("/")))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
-      return fetch(request)
-        .then((response) => {
+      return fetch(request).then((response) => {
+        if (response && response.ok && response.type === "basic") {
           const copy = response.clone();
-          caches.open("secura-static-v2").then((cache) => cache.put(request, copy));
-          return response;
-        })
-        .catch(() => cached);
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      });
     })
   );
 });

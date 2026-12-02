@@ -1,32 +1,27 @@
-# Secura (SFSS) Official Demo Script 🎬
+# Secura v3.0 Official Demo Script 🎬
 
-This script guides you through a professional demonstration of the Secura ecosystem, highlighting the "Work Wow" factors.
+## Part 1: Ecosystem Website & `.secura` v2 Inspector (`/`)
+1. Open `http://localhost:5173/` (or deployed Vercel URL).
+2. Highlight the **Secura Ecosystem Landing Page** and navigate to **`/security`**.
+3. Drop any `.secura` file into the **Interactive Container Inspector** to display its `SEC2` magic bytes, PBKDF2 `310,000` iteration count, `256 KiB` chunk size, CSPRNG salt, and base nonce—all computed locally with zero password required.
 
-## 🏗️ Part 1: The Gateway (Auth & Brand)
-1.  **Splash Screen:** Open the web app. Highlight the brand splash screen that establishes Secura as a professional security product.
-2.  **Login:** Sign in using **Google OAuth**. Explain that while identity is cloud-managed, file security is local.
-3.  **Guest Mode:** Mention that Secura supports local-only guest sessions for immediate privacy.
+## Part 2: First-Launch Onboarding & Calculator Camouflage (`/app` or Android `UnitCalc`)
+1. Open `/app` (or launch **UnitCalc** on Android).
+2. Walk through the **4-Step Guided Onboarding Wizard**:
+   - Step 1: Zero-Knowledge Overview.
+   - Step 2: Configure **Real PIN** (`7391`) + collapsible **Decoy PIN** (`1234`) & **Panic PIN** (`9999`).
+   - Step 3: Enable **History Panel Biometric Unlock**, Camera Intruder Selfie, Storage-Hide Originals prompt, and Launcher Icon Disguise (`UnitCalc` / `CalcLite` / `UnitTools`).
+   - Step 4: Test inside the **Live Calculator Trigger Sandbox** — type `7391` + `=` to arm the vault and permanently hide onboarding behind UnitCalc.
+3. Demonstrate that UnitCalc operates as a genuine scientific calculator & multi-tool (`sin(30)+2(3+4)`, 15-category Unit Converter, Date Calculator, Time Zones, BMI) and point out that all onboarding & lock UI vanishes from the calculator (`History` top-right holds the optional discreet biometric trigger).
 
-## 🔐 Part 2: The Security Vault (Local Sandbox)
-1.  **Encryption:** Drag a sensitive PDF into the "Encrypt & Secure" dropzone.
-2.  **The Vault Modal:** Show the **Security Vault** modal. Type a weak password (red bar), then a strong one (green bar). 
-3.  **Technical Feedback:** Point to the **Security Console** (Terminal). Show the PBKDF2 iterations and AES block processing logs.
-4.  **Zero-Knowledge:** Explain that the password you just typed **never left the browser memory**.
-5.  **Metadata Sync:** Open the Django Admin or Cloud Dashboard. Show that the backend recorded the file metadata and checksum, but has **zero access** to the file itself.
+## Part 3: Zero-Knowledge Vault, Password Manager & Refreshed UI
+1. Type `7391` and press `=` on the calculator keypad (note the subtle 1s fill animation on `=` during KDF unlock, or soft-red flash if a wrong numeric PIN is entered, plus the discreet biometric icon in History top-right).
+2. Browse the **"Secure Your Life"** Home screen and the 3-tab expanding floating bottom pill navbar (**Home / Vault / Settings**) paired with the circular `+` quick-import button:
+   - Import photos, videos, audio, PDFs, ZIP/DOCX archives, CSV/JSON/Markdown/Code, or binaries and view them **strictly in-app** (plus remove unencrypted Gallery originals on import, or restore originals anytime from inside Vault / Viewer).
+   - Organize inside encrypted **Folders**, manage site logins inside the **Passwords** tab, or test **Text Cipher (`SECURA_MSG:`)**, **CSPRNG Generator**, and **Photo EXIF Stripping** in **Tools**.
+   - Open **Settings** to customize **Light/Dark/Auto + 6 accent swatches + custom `.ttf` fonts**, inspect readable **Activity & Intruder Selfie Logs**, recover items in **Recycle Bin**, or update PINs behind the **Scrambled `Verify Current PIN` 2FA Keypad**.
 
-## 🎭 Part 3: Plausible Deniability (The Decoy)
-1.  **Setup:** Go to Settings. Set a **Decoy Password** (e.g., "12345").
-2.  **Duress Demo:** Go back to the Decrypt tool. Select the `.secura` file.
-3.  **Fake Restore:** Type the decoy password "12345". 
-4.  **Result:** Show the system simulating processing and then failing with a realistic "Integrity Error." 
-5.  **Strategic Rationale:** Explain that this protects users who are forced to unlock their vault.
-
-## 📊 Part 4: Ecosystem Roadmap
-1.  **The Mirror Concept:** Point to the "Recent Imports" section. Explain that this is a mirror of their local vault.
-2.  **Conversion:** Show the **System Capabilities Map** in Settings.
-3.  **The Pitch:** "The Web app is your secure sandbox. If you want these files synced to Google Drive or protected by FaceID, download the **Secura Mobile App**."
-
-## 🎓 Summary for Examiners
-- **Innovation:** Shifted from server-side storage to a Zero-Knowledge architectural model.
-- **Functionality:** Real working PBKDF2, Decoy protocols, and metadata mirroring.
-- **Usability:** High-polish UI with professional security feedback loops.
+## Part 4: Coercion Defense (Decoy & Panic Protocols)
+1. Press **Lock** (`Esc` on Web, or shake phone on Android) — vault locks instantly back to `0`.
+2. Under simulated duress, enter `1234` + `=` — the customizable **Decoy Vault** opens with seeded sample shopping/study notes & CSVs (plus any harmless files added via **Decoy Setup**), leaving the Real Vault invisible.
+3. Demonstrate `9999` + `=` (optional) to silently wipe local keys and reset cleanly to `0`.

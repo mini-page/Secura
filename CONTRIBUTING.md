@@ -1,32 +1,26 @@
-# Contributing
+# Contributing to Secura
 
-Thanks for helping improve Secura.
+Thank you for contributing to the Secura Zero-Knowledge Ecosystem.
 
-## Setup
-- Backend: `server_django/` (Python + Django)
-- Web: `web/` (Vite + React)
-- Mobile demo: `src/` (React Native)
+## Repository Layout
+- `web/`: Vite + React Ecosystem Website (`/`, `/security`, `/docs`, `/downloads`) and Disguised Calculator/Vault PWA (`/app`)
+- `android/`: Native Android Kotlin + Jetpack Compose (`com.secura.unitcalc`)
 
-## Guidelines
-- Keep changes scoped and documented.
-- Add/adjust tests if behavior changes.
-- Use clear commit messages.
+## Development & Tests
 
-## Common Tasks
 ```bash
-# Backend
-cd server_django
-venv\Scripts\python manage.py migrate
-venv\Scripts\python manage.py runserver 0.0.0.0:4000
-
-# Web
+# Web tests & dev server
 cd web
 npm install
+npm test
 npm run dev
+
+# Android unit tests & debug APK
+cd android
+gradle testDebugUnitTest assembleDebug
 ```
 
-## Reporting Issues
-Include:
-- Steps to reproduce
-- Expected vs actual behavior
-- Screenshots/logs if relevant
+## Guidelines
+- Keep all cryptographic formats byte-for-byte consistent between `web/src/crypto/securaFormat.js` and `android/app/src/main/java/com/secura/unitcalc/crypto/SecuraCipher.kt`.
+- Never commit secrets, `.env` files, build outputs (`dist/`, `build/`, `*.apk`), or keystores.
+- Add unit tests whenever modifying `.secura` framing, PIN verification, or the recursive-descent math engine.
